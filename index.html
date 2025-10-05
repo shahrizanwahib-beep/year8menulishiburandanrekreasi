@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Latihan Karangan: Catatan Hujung Minggu Saya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root { --base-font: 22px; --content-width: 1600px; }
+    html { font-size: var(--base-font); }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial; background: #f8fafc; color: #0b0f19; }
+
+    main {
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .card { background: #fff; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.05); }
+    .pill { color: #0b0f19; background: rgba(0,0,0,.04); border: 1px solid rgba(0,0,0,.08); border-radius: 14px; padding: .5rem .8rem; }
+    .tag { color: #0b0f19; opacity: .9; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+    .title { font-size: clamp(2.2rem, 2vw + 1.2rem, 3.6rem); line-height: 1.12; font-weight: 900; }
+
+    .btn { border-radius: 14px; font-weight: 700; padding: .6rem 1.2rem; transition: all .1s ease; cursor: pointer; border: none; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: #3b82f6; color: #fff; }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-ghost { background: rgba(0,0,0,.06); color: #0b0f19; }
+    .btn-ghost:hover { background: rgba(0,0,0,.1); }
+    .btn-success { background: #10b981; color: #fff; }
+
+    /* MFL badge */
+    .mfl-badge {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      position: relative; display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1.5rem;
+    }
+
+    /* Bar objektif atas */
+    .obj-strip { position: sticky; top: 0; z-index: 30; background: rgba(248, 250, 252, 0.8); backdrop-filter: saturate(1.2) blur(10px); }
+
+    /* Activity styles */
+    .activity-box {
+      background: linear-gradient(135deg, #fefce8 0%, #fef9c3 100%);
+      border: 1px solid #facc15;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .stimulus-box {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1px solid #0ea5e9;
+      border-radius: 12px;
+      padding: 1.5rem;
+      line-height: 1.6;
+    }
+    
+    .feedback-box {
+        background: #f0fdf4;
+        border-left: 5px solid #22c55e;
+        border-radius: 8px;
+        padding: 1rem;
+    }
+
+    textarea.answer, textarea.editor {
+      width: 100%; min-height: 120px; border-radius: 14px; border: 1px solid rgba(0,0,0,.12);
+      padding: .9rem 1rem; outline: none; transition: all 0.2s ease;
+    }
+    textarea.answer:focus, textarea.editor:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.18); }
+
+    /* Structure table */
+    .structure-table { border-collapse: collapse; width: 100%; border-radius: 12px; overflow: hidden; }
+    .structure-table th, .structure-table td { border: 1px solid #e5e7eb; padding: 0.75rem 1rem; text-align: left; }
+    .structure-table th { background: #f3f4f6; font-weight: bold; }
+
+    /* Workshop styles */
+    .workshop-step {
+      transition: all 0.4s ease-in-out;
+    }
+
+    /* Vocabulary Helper Styles */
+    .vocab-helper { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
+    .vocab-button {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: white; border: none; font-size: 1.5rem; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+      transition: all 0.3s ease;
+    }
+    .vocab-button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(34, 197, 94, 0.4); }
+    .vocab-panel {
+      position: absolute; bottom: 80px; right: 0;
+      width: 380px; max-height: 500px; background: white;
+      border-radius: 16px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+      overflow: hidden; transform: translateY(20px) scale(0.9);
+      opacity: 0; transition: all 0.3s ease; pointer-events: none;
+    }
+    .vocab-panel.show { transform: translateY(0) scale(1); opacity: 1; pointer-events: all; }
+    .vocab-tabs { display: flex; border-bottom: 1px solid #e5e7eb; }
+    .vocab-tab { padding: 0.75rem 1rem; cursor: pointer; transition: background 0.2s; font-size: 0.9rem; font-weight: 600; flex-grow: 1; text-align: center; }
+    .vocab-tab:hover { background: #f3f4f6; }
+    .vocab-tab.active { background: #22c55e; color: white; }
+    .vocab-content { padding: 1rem; max-height: 350px; overflow-y: auto; }
+    .vocab-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.5rem; margin-bottom: 0.5rem; background: #f8fafc;
+      border-radius: 8px; cursor: pointer; transition: all 0.2s;
+      font-size: 0.9rem; border-left: 3px solid transparent;
+    }
+    .vocab-item:hover { background: #f0fdf4; border-left-color: #22c55e; transform: translateX(4px); }
+    .vocab-icon { font-size: 1.2rem; }
+    .speak-btn {
+        background: none; border: none; font-size: 1.2rem; cursor: pointer;
+        padding: 0.25rem; border-radius: 50%; transition: background 0.2s;
+    }
+    .speak-btn:hover { background: #e5e7eb; }
+
+
+    /* Animations */
+    @keyframes fade-in { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fade-in 0.6s ease-out forwards; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .loader {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #3498db;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 2s linear infinite;
+      margin: 20px auto;
+    }
+
+    /* Toast Notifications */
+    #toast-container { position: fixed; top: 20px; right: 20px; z-index: 2000; }
+    .toast {
+        background-color: #2d3748; color: white; padding: 0.75rem 1.25rem;
+        border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        opacity: 0; transform: translateX(100%);
+        transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+    .toast.show { opacity: 1; transform: translateX(0); }
+    
+    .gif-container {
+        width: 100%;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f3f4f6;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .gif-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .translation {
+        font-size: 0.8em;
+        opacity: 0.7;
+        font-style: italic;
+    }
+
+    @media print {
+      .helper, .obj-banner, .obj-strip, .btn, .vocab-helper { display: none !important; }
+      .stage { box-shadow: none !important; border: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+  <div class="min-h-screen">
+    <!-- Banner Atas -->
+    <div class="obj-banner">
+      <div class="mx-auto px-6 pt-6" style="max-width: var(--content-width);">
+        <div class="card p-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="mfl-badge">🎮</span>
+              <div>
+                <div class="font-extrabold">Latihan Karangan: Catatan Hujung Minggu Saya</div>
+                <div class="opacity-80 text-sm">Composition Practice: My Weekend Journal</div>
+                <div class="opacity-80 text-sm mt-1">Tema: Rekreasi dan Hiburan</div>
+                <div class="opacity-80 text-sm">Theme: Recreation and Entertainment</div>
+              </div>
+            </div>
+            <div class="text-sm opacity-75">
+              Selamat Datang, <span id="studentNameDisplay" class="font-bold">Pelajar</span>!
+              <div class="translation">Welcome, Student!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bar Objektif Pembelajaran -->
+    <div class="obj-strip">
+      <div class="mx-auto px-6 pt-3" style="max-width: var(--content-width);">
+        <div class="card p-4">
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div>
+                <div class="font-extrabold">Objektif Pembelajaran</div>
+                <div class="translation">Learning Objectives</div>
+            </div>
+            <button id="toggleObj" class="btn btn-ghost">Sembunyi / Hide</button>
+          </div>
+          <ul id="objList" class="mt-3 grid sm:grid-cols-3 gap-2 text-sm opacity-90">
+            <li class="pill">Mempelajari kosa kata hobi & aktiviti <div class="translation">Learn vocabulary for hobbies & activities</div></li>
+            <li class="pill">Menggunakan keterangan masa dan tempat <div class="translation">Use time and place descriptions</div></li>
+            <li class="pill">Menulis cerita pendek tentang hujung minggu <div class="translation">Write a short story about the weekend</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <main class="py-4">
+      <div class="mx-auto" style="max-width: var(--content-width);">
+        <section id="stage" class="stage px-6 sm:px-10 lg:px-14 py-8 sm:py-10 md:py-12 card" aria-live="polite">
+          <!-- Content will be dynamically loaded here -->
+        </section>
+
+        <!-- Kawalan Bawah -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 helper px-6 sm:px-10 lg:px-14">
+          <div id="slide-counter" class="text-sm font-bold text-gray-600">Slide 1 / 11</div>
+          <div class="flex items-center gap-2">
+            <button id="prevBtn" class="btn btn-ghost">← Sebelumnya / Previous</button>
+            <button id="nextBtn" class="btn btn-primary">Seterusnya / Next →</button>
+          </div>
+        </div>
+
+        <!-- Timing Guide -->
+        <div class="mt-3 hint helper flex flex-wrap items-center gap-3 text-sm opacity-90 px-6 sm:px-10 lg:px-14">
+          <span>⏰ Masa / Time:</span>
+          <span id="slideTime">5 minit</span>
+          <span>|</span>
+          <span><kbd>←</kbd>/<kbd>→</kbd> navigasi / navigation</span>
+          <span>|</span>
+          <span><kbd>F</kbd> skrin penuh / fullscreen</span>
+          <span>|</span>
+          <span><kbd>P</kbd> cetak / print</span>
+          <span>|</span>
+          <span><kbd>+</kbd>/<kbd>-</kbd> zum / zoom</span>
+          <span>|</span>
+          <span><kbd>💡</kbd> kamus visual / visual dictionary</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Vocabulary Helper Widget -->
+  <div class="vocab-helper">
+    <button class="vocab-button" onclick="toggleVocabHelper()" title="Kamus Visual / Visual Dictionary">💡</button>
+    <div id="vocabPanel" class="vocab-panel">
+      <div class="vocab-tabs">
+        <div class="vocab-tab active" onclick="switchVocabTab(event, 'dictionary')">Kamus Visual</div>
+        <div class="vocab-tab" onclick="switchVocabTab(event, 'starters')">Templat Ayat</div>
+      </div>
+      <div class="vocab-content" id="vocabContent">
+        <!-- Content will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- STATE MANAGEMENT ---
+    let currentSlide = 0;
+    let studentName = '';
+    let studentAnswers = {};
+    let zoomLevel = 1.0;
+    let workshopData = {
+      title: '', intro: '', body1: '', conclusion: '',
+      currentStep: 1, completed: false, userAnalysis: {}
+    };
+
+    // --- API KEYS & CONFIG ---
+    const GIPHY_API_KEY = "535QMXdnUccXdDmUUZrk4Mr9GvCV3IEO"; 
+    const GEMINI_API_KEY = "AIzaSyCcYYHdsZZXnb_fweeG6QHGF4hzO0n4lSI";
+
+    // --- SLIDES DATA ---
+    const slides = [
+      // 1 — Title + Name Entry
+      { layout: 'title', title: 'Latihan Karangan: Catatan Hujung Minggu Saya', title_en: 'Composition Practice: My Weekend Journal', subtitle: 'Tema: Rekreasi dan Hiburan', subtitle_en: 'Theme: Recreation and Entertainment', timing: 3, starter: 'Apakah hobi kegemaran anda? Kongsikan satu aktiviti yang anda suka lakukan pada masa lapang.', starter_en: 'What is your favourite hobby? Share one activity you like to do in your free time.' },
+      // 2 — Task Overview
+      { layout: 'short_composition_intro', title: 'Memahami Tugasan Karangan Pendek', title_en: 'Understanding the Short Composition Task', timing: 5, definition: 'Dalam tugasan ini, anda akan belajar menulis sebuah cerita pendek (sekitar 80-100 perkataan) untuk menceritakan tentang aktiviti atau pengalaman anda.', definition_en: 'In this task, you will learn to write a short story (around 80-100 words) to narrate your activities or experiences.' },
+      // 3 — Writing Guide
+      { layout: 'writing_guide', title: 'Panduan Menulis Karangan Yang Baik', title_en: 'A Guide to Good Composition Writing', timing: 5, goals: [
+          { icon: '🏗️', text: 'Guna Struktur 3 Perenggan', text_en: 'Use a 3-Paragraph Structure: A simple introduction, body, and conclusion.'},
+          { icon: '📚', text: 'Guna Kosa Kata Baharu', text_en: 'Use New Vocabulary: Try to use at least 5 new words from the Visual Dictionary.'},
+          { icon: '✍️', text: 'Ayat yang Jelas', text_en: 'Clear Sentences: Make sure each of your sentences is easy to understand.'}
+      ]},
+      // 4 — Aktiviti
+      { layout: 'paragraph_analysis', gif: 'playing football watching movies', title: 'Menyatakan Aktiviti dengan Jelas', title_en: 'Stating Activities Clearly', timing: 7, 
+        petikan: { title: 'Contoh Aktiviti', title_en: 'Example Activities', content: '<ul><li>• Saya suka <strong>bermain bola sepak</strong> di padang.</li><li>• Kawan saya gemar <strong>mendengar muzik</strong>.</li><li>• Pada hari Sabtu, kami akan <strong>menonton wayang</strong>.</li></ul>', content_en: '<ul><li>• I like to play football on the field.</li><li>• My friend loves to listen to music.</li><li>• On Saturday, we will watch a movie.</li></ul>' }, 
+        task: 'Padankan aktiviti dengan ikon yang betul (⚽, 🎵, 🎬).', task_en: 'Match the activities with the correct icons (⚽, 🎵, 🎬).', answerId: 'analysis_1' },
+      // 5 — Tempat & Masa
+      { layout: 'paragraph_analysis', gif: 'jogging in park shopping mall', title: 'Menambah Elemen Masa dan Tempat', title_en: 'Adding Elements of Time and Place', timing: 7, 
+        petikan: { title: 'Contoh Tempat dan Masa', title_en: 'Example Places and Times', content: '<ul><li>• Pada <strong>waktu pagi</strong>, saya berjoging di <strong>taman</strong>.</li><li>• Pada <strong>waktu petang</strong>, kami pergi ke <strong>pusat beli-belah</strong>.</li><li>• Pada <strong>waktu malam</strong>, saya membaca buku di <strong>rumah</strong>.</li></ul>', content_en: '<ul><li>• In the morning, I jog in the park.</li><li>• In the evening, we go to the shopping mall.</li><li>• At night, I read a book at home.</li></ul>' }, 
+        task: 'Pilih satu tempat dan satu masa daripada petikan di atas.', task_en: 'Choose one place and one time from the passage above.', answerId: 'analysis_2' },
+      // 6 — Perasaan (UPDATED)
+      { layout: 'paragraph_analysis', gif: 'happy gamer relaxing', title: 'Menghuraikan Perasaan dan Emosi', title_en: 'Describing Feelings and Emotions', timing: 7, 
+        petikan: { title: 'Contoh Perasaan', title_en: 'Example Feelings', content: '<ul><li>• Saya rasa <strong>gembira</strong> apabila bermain permainan video.</li><li>• Aktiviti ini sangat <strong>menyeronokkan</strong>.</li><li>• Selepas bersukan, saya rasa <strong>penat tetapi sihat</strong>.</li></ul>', content_en: '<ul><li>• I feel happy when playing video games.</li><li>• This activity is very fun.</li><li>• After sports, I feel tired but healthy.</li></ul>' }, 
+        task: 'Berdasarkan contoh di atas, tulis satu ayat penuh yang menerangkan perasaan anda apabila melakukan hobi anda sendiri.', task_en: 'Based on the examples above, write one full sentence describing how you feel when doing your own hobby.', answerId: 'analysis_3' },
+      // 7 — Vocabulary Summary
+      { layout: 'overall_summary', title: 'Bank Perkataan Anda', title_en: 'Your Word Bank', timing: 5, instruction: 'Kumpulkan semua perkataan penting yang anda telah pelajari.', instruction_en: 'Collect all the important words you have learned.', categories: [{id: 'summary_activities', label: 'Aktiviti (Activities)'}, {id: 'summary_places', label: 'Tempat/Masa (Place/Time)'}, {id: 'summary_feelings', label: 'Perasaan (Feelings)'}] },
+      // 8 — Paragraph Structure Guide
+      { layout: 'structure', title: 'Struktur Karangan 3 Perenggan', title_en: '3-Paragraph Essay Structure', timing: 5, structure: [
+          {part: 'Perenggan 1: Pengenalan', part_en: 'Paragraph 1: Introduction', desc: 'Beritahu apa yang anda akan ceritakan. (cth: Pada hujung minggu, saya suka melakukan banyak aktiviti.)', desc_en: 'State what you will talk about. (e.g., On weekends, I like to do many activities.)'}, 
+          {part: 'Perenggan 2: Huraian', part_en: 'Paragraph 2: Elaboration', desc: 'Ceritakan satu atau dua aktiviti. Di mana? Bila? Dengan siapa? (cth: Pada waktu pagi, saya bermain bola sepak dengan kawan-kawan di taman.)', desc_en: 'Describe one or two activities. Where? When? With whom? (e.g., In the morning, I play football with friends in the park.)'}, 
+          {part: 'Perenggan 3: Penutup', part_en: 'Paragraph 3: Conclusion', desc: 'Beritahu perasaan anda tentang hujung minggu itu. (cth: Saya rasa sangat gembira dan tidak sabar untuk hujung minggu seterusnya.)', desc_en: 'Tell how you feel about the weekend. (e.g., I felt very happy and can\'t wait for the next weekend.)'}
+      ] },
+      // 9 — Guided Writing Workshop
+      { layout: 'guided_writing_workshop', gif: 'writing weekend plan', title: 'Bengkel Membina Karangan', title_en: 'Essay Building Workshop', timing: 15 },
+      // 10 - Final Work Display with AI Feedback
+      { layout: 'final_work_feedback', title: 'Hasil Karangan & Maklum Balas AI ✨', title_en: 'Final Essay & AI Feedback ✨', timing: 5 },
+      // 11 - Final Summary
+      { layout: 'final_summary', gif: 'celebrating weekend', title: 'Latihan Selesai!', title_en: 'Practice Complete!', timing: 2, end_message: 'Anda telah melengkapkan latihan ini dengan jayanya. Syabas! Teruskan usaha anda.', end_message_en: 'You have completed this practice successfully. Well done! Keep up your efforts.' }
+    ];
+
+    // --- DATA ---
+    const vocabularyData = {
+      dictionary: [
+        { bm: 'bermain bola sepak', en: 'play football', icon: '⚽' },
+        { bm: 'mendengar muzik', en: 'listen to music', icon: '🎵' },
+        { bm: 'menonton wayang', en: 'watch movies', icon: '🎬' },
+        { bm: 'membaca buku', en: 'read books', icon: '📚' },
+        { bm: 'berjoging', en: 'jogging', icon: '🏃' },
+        { bm: 'membeli-belah', en: 'shopping', icon: '🛍️' },
+        { bm: 'taman', en: 'park', icon: '🌳' },
+        { bm: 'rumah', en: 'home', icon: '🏠' },
+        { bm: 'pusat beli-belah', en: 'shopping mall', icon: '🏬' },
+        { bm: 'pagi', en: 'morning', icon: '☀️' },
+        { bm: 'petang', en: 'evening', icon: '🌆' },
+        { bm: 'malam', en: 'night', icon: '🌙' },
+        { bm: 'gembira', en: 'happy', icon: '😄' },
+        { bm: 'seronok', en: 'fun / enjoyable', icon: '🎉' },
+        { bm: 'penat', en: 'tired', icon: '😩' },
+        { bm: 'sihat', en: 'healthy', icon: '💪' }
+      ],
+      starters: [
+        'Pada setiap hujung minggu, salah satu aktiviti yang saya gemari ialah...',
+        'Aktiviti kegemaran saya ialah...',
+        'Biasanya, saya akan melakukan aktiviti ini di [tempat] bersama [rakan-rakan/keluarga].',
+        'Saya melakukan aktiviti ini dengan [kawan-kawan / keluarga].',
+        'Pengalaman ini membuatkan saya berasa [perasaan] kerana...',
+        'Selepas itu, saya rasa [penat / puas].',
+        'Saya tidak sabar untuk hujung minggu seterusnya.'
+      ]
+    };
+
+    // --- UTILITY FUNCTIONS ---
+    const el = (selector) => document.getElementById(selector);
+    const countWords = (text) => text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+
+    function setZoom(level) {
+        const mainEl = document.querySelector('main');
+        if (mainEl) {
+            mainEl.style.transformOrigin = 'top center';
+            mainEl.style.transform = `scale(${level})`;
+        }
+    }
+
+    function zoomIn() {
+        zoomLevel = Math.min(1.5, zoomLevel + 0.1);
+        setZoom(zoomLevel);
+    }
+
+    function zoomOut() {
+        zoomLevel = Math.max(0.7, zoomLevel - 0.1);
+        setZoom(zoomLevel);
+    }
+    
+    function speakWord(text, event) {
+        event.stopPropagation(); // Prevent text insertion when clicking the button
+        if ('speechSynthesis' in window) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ms-MY';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        } else {
+            showToast('Maaf, pelayar anda tidak menyokong sebutan audio.');
+        }
+    }
+
+
+    // --- API FUNCTIONS ---
+    async function getExpandedSentence(inputId, outputId, context) {
+        const inputEl = el(inputId);
+        const outputEl = el(outputId);
+        const text = inputEl.value;
+
+        if (!text.trim()) {
+            showToast('Sila tulis ayat anda terlebih dahulu. / Please write your sentence first.');
+            return;
+        }
+
+        outputEl.style.display = 'block';
+        outputEl.innerHTML = '<div class="loader" style="width:20px; height:20px;"></div>';
+
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${GEMINI_API_KEY}`;
+        const prompt = `You are an expert Malay language tutor assisting a Year 8 beginner. The student has written a simple sentence for their essay about their weekend activities. Your task is to rewrite it into a more descriptive sentence. Provide two alternative suggestions. Format the output as a valid JSON object with a single key "suggestions" which is an array of two strings.\n\nStudent's sentence for the ${context}: "${text}"`;
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: { responseMimeType: "application/json" }
+                }),
+            });
+
+            if (!response.ok) throw new Error(`API request failed: ${response.status}`);
+            const data = await response.json();
+            const result = JSON.parse(data.candidates[0].content.parts[0].text);
+            
+            if (result.suggestions && result.suggestions.length > 0) {
+                let suggestionsHtml = '<p class="font-bold mb-2">Cadangan Ayat:</p><ul class="list-disc pl-5 space-y-2">';
+                result.suggestions.forEach(s => {
+                    suggestionsHtml += `<li>${s}</li>`;
+                });
+                suggestionsHtml += '</ul>';
+                outputEl.innerHTML = suggestionsHtml;
+            } else {
+                throw new Error('No suggestions found.');
+            }
+        } catch (error) {
+            console.error("Error fetching expanded sentence:", error);
+            outputEl.innerHTML = '<p class="text-red-600">Gagal mendapatkan cadangan. Sila cuba lagi.</p>';
+        }
+    }
+
+    async function getTranslation(textToTranslate, targetLang, outputElementId) {
+        const outputEl = el(outputElementId);
+        if (!textToTranslate.trim()) {
+            outputEl.textContent = 'Sila masukkan perkataan. / Please enter a word.';
+            return;
+        }
+        outputEl.innerHTML = '<div class="loader" style="width:20px; height:20px; margin: 0;"></div>';
+
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${GEMINI_API_KEY}`;
+        const sourceLang = targetLang === 'ms' ? 'English' : 'Malay';
+        const prompt = `Translate the following word/phrase from ${sourceLang} to ${targetLang === 'ms' ? 'Malay' : 'English'}. Provide only the translated text, nothing else.\n\nText: "${textToTranslate}"`;
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }]
+                }),
+            });
+
+            if (!response.ok) throw new Error(`API request failed: ${response.status}`);
+
+            const data = await response.json();
+            const translatedText = data.candidates[0].content.parts[0].text.trim();
+            outputEl.textContent = translatedText;
+        } catch (error) {
+            console.error("Error fetching translation:", error);
+            outputEl.textContent = 'Terjemahan gagal. / Translation failed.';
+        }
+    }
+
+    async function fetchGiphy(query, containerId) {
+        const container = el(containerId);
+        if (!container) return;
+        container.innerHTML = '<div class="loader"></div>';
+        try {
+            const response = await fetch(`https://api.giphy.com/v1/gifs/translate?api_key=${GIPHY_API_KEY}&s=${encodeURIComponent(query)}`);
+            if (!response.ok) throw new Error('Giphy API request failed');
+            const data = await response.json();
+            if (data.data && data.data.images && data.data.images.original.url) {
+                container.innerHTML = `<img src="${data.data.images.original.url}" alt="${query}" class="w-full h-full object-cover">`;
+            } else {
+                container.innerHTML = '<p class="text-center text-gray-500">Imej tidak ditemui.</p>';
+            }
+        } catch (error) {
+            console.error("Giphy fetch error:", error);
+            container.innerHTML = '<p class="text-center text-red-500">Gagal memuatkan imej.</p>';
+        }
+    }
+
+    async function getAIFeedbackFromAPI(text) {
+        const feedbackContainer = el('ai-feedback-container');
+        if (!feedbackContainer) return;
+        feedbackContainer.innerHTML = `<div class="flex flex-col items-center justify-center h-full"><div class="loader"></div><p class="text-gray-600 mt-2">AI sedang membaca tulisan anda...<br><span class="translation">AI is reading your writing...</span></p></div>`;
+
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${GEMINI_API_KEY}`;
+        const prompt = `
+            You are a friendly Malay language teacher. A Year 8 beginner student has written a short paragraph about their weekend activities.
+            Provide simple, encouraging, and constructive feedback in Malay.
+
+            Student's paragraph:
+            ---
+            ${text}
+            ---
+
+            Provide feedback in these categories:
+            1.  Kosa Kata (Vocabulary): Praise their use of topic-specific words like 'bermain bola' or 'taman'. Suggest ONE other relevant word (e.g., 'bersenam', 'berehat'). Provide the English translation.
+            2.  Struktur Ayat (Sentence Structure): Check if their sentences are clear. If needed, suggest a slightly better sentence structure.
+            3.  Pujian (Praise): Give one positive and encouraging comment about their story.
+
+            Format the output as a valid JSON object with three keys: "Kosa Kata", "Struktur Ayat", and "Pujian".
+            Each key should have a value of an array of HTML strings with your suggestions. Use <b> for highlighting words.
+            Example:
+            {
+              "Kosa Kata": ["Bagus! Anda guna perkataan '<b>taman</b>'. Anda juga boleh guna '<b>bersenam</b>' (exercise)."],
+              "Struktur Ayat": ["Ayat anda jelas! Cuba gabungkan idea: 'Pada waktu pagi, saya suka <b>bersenam di taman</b>.'"],
+              "Pujian": ["Cerita anda sangat menarik!"]
+            }
+        `;
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: { responseMimeType: "application/json" }
+                }),
+            });
+
+            if (!response.ok) throw new Error(`API request failed: ${response.status}`);
+
+            const data = await response.json();
+            const feedbackJsonText = data.candidates[0].content.parts[0].text;
+            const feedback = JSON.parse(feedbackJsonText);
+            
+            let feedbackHtml = '';
+            const categoryMap = {
+                "Pujian": { icon: "👍", color: "text-green-700" },
+                "Kosa Kata": { icon: "🔧", color: "text-blue-700" },
+                "Struktur Ayat": { icon: "🔧", color: "text-blue-700" },
+            };
+
+            Object.entries(feedback).forEach(([category, items]) => {
+                if (items.length > 0) {
+                    const catInfo = categoryMap[category] || { icon: '💡', color: 'text-gray-700' };
+                    feedbackHtml += `<div class="mb-4">
+                            <h4 class="font-bold text-lg ${catInfo.color}">${catInfo.icon} ${category}</h4>
+                            <ul class="list-disc pl-5 mt-2 space-y-2 text-sm">
+                                ${items.map(item => `<li>${item}</li>`).join('')}
+                            </ul>
+                        </div>`;
+                }
+            });
+            feedbackContainer.innerHTML = feedbackHtml;
+        } catch (error) {
+            console.error("Error fetching AI feedback:", error);
+            feedbackContainer.innerHTML = `<p class="text-red-600">Maaf, berlaku ralat semasa mendapatkan maklum balas AI. Sila cuba lagi nanti.</p>`;
+        }
+    }
+
+
+    // --- SLIDE RENDERING ---
+    function renderSlide(slideIndex) {
+      const slide = slides[slideIndex];
+      const stage = el('stage');
+      
+      let content = '';
+      
+      switch(slide.layout) {
+        case 'title':
+          if (!studentName) {
+            content = `
+              <div id="name-entry" class="text-center animate-fade-in">
+                <h1 class="title mb-4">${slide.title}<p class="translation">${slide.title_en}</p></h1>
+                <p class="text-xl mb-8 opacity-80">${slide.subtitle}<br><span class="translation">${slide.subtitle_en}</span></p>
+                <div class="card p-6 max-w-lg mx-auto">
+                  <label for="nameInput" class="font-bold text-lg block mb-3">Sila masukkan nama anda untuk mula:<br><span class="translation">Please enter your name to begin:</span></label>
+                  <input type="text" id="nameInput" class="w-full text-center text-xl p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:ring focus:ring-blue-200 transition mb-4" placeholder="Contoh: Ali bin Abu" value="">
+                  <button id="startLessonBtn" class="btn btn-primary">Mula Belajar / Start Learning →</button>
+                </div>
+              </div>`;
+          } else {
+            content = `
+              <div class="text-center animate-fade-in">
+                <h1 class="title mb-4">${slide.title}<p class="translation">${slide.title_en}</p></h1>
+                <p class="text-xl mb-8 opacity-80">${slide.subtitle}<br><span class="translation">${slide.subtitle_en}</span></p>
+                <div class="card p-6 max-w-2xl mx-auto">
+                  <p class="text-lg font-semibold mb-4">💭 Soalan Permulaan:<br><span class="translation">Starter Question:</span></p>
+                  <p class="text-lg italic">${slide.starter}<br><span class="translation">${slide.starter_en}</span></p>
+                </div>
+              </div>`;
+          }
+          break;
+          
+        case 'short_composition_intro':
+           content = `
+            <div class="animate-fade-in">
+              <h2 class="text-3xl font-bold mb-6">${slide.title}<p class="translation">${slide.title_en}</p></h2>
+              <div class="card p-6 mb-6">
+                <p class="text-lg">${slide.definition}<br><span class="translation">${slide.definition_en}</span></p>
+              </div>
+            </div>`;
+          break;
+
+        case 'writing_guide':
+          content = `
+            <div class="animate-fade-in">
+              <h2 class="text-3xl font-bold mb-8 text-center">${slide.title}<p class="translation">${slide.title_en}</p></h2>
+              <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-6">
+                ${slide.goals.map(goal => `
+                  <div class="card p-6 text-center bg-gradient-to-br from-blue-50 to-indigo-100">
+                    <div class="text-4xl mb-3">${goal.icon}</div>
+                    <h3 class="font-bold text-blue-800">${goal.text}</h3>
+                    <p class="text-sm opacity-70 mt-1">${goal.text_en}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          break;
+          
+        case 'paragraph_analysis':
+          content = `
+            <div class="animate-fade-in">
+              <h2 class="text-3xl font-bold mb-6">${slide.title}<p class="translation">${slide.title_en}</p></h2>
+              <div class="grid lg:grid-cols-2 gap-8">
+                <div>
+                  <div id="gif-${slideIndex}" class="gif-container mb-4"></div>
+                  <div class="stimulus-box">
+                    <h3 class="font-bold text-lg mb-3">${slide.petikan.title}<p class="translation">${slide.petikan.title_en}</p></h3>
+                    <div class="leading-relaxed text-lg">${slide.petikan.content}</div>
+                    <div class="leading-relaxed text-lg mt-4 translation">${slide.petikan.content_en}</div>
+                  </div>
+                </div>
+                <div class="activity-box">
+                  <h3 class="font-bold text-lg mb-3">📝 Tugasan Anda<br><span class="translation">Your Task</span></h3>
+                  <p class="mb-4">${slide.task}<br><span class="translation">${slide.task_en}</span></p>
+                  <textarea id="${slide.answerId}" class="answer" placeholder="Tulis jawapan anda di sini... / Write your answer here..."></textarea>
+                  <button onclick="saveAnswer('${slide.answerId}')" class="btn btn-success mt-3">Simpan Jawapan / Save Answer</button>
+
+                  <hr class="my-4 border-yellow-300">
+                  <div class="space-y-2">
+                      <h4 class="font-bold text-sm">✨ Pembantu Terjemahan Segera<br><span class="translation">Instant Translation Helper</span></h4>
+                      <div class="flex items-center gap-2">
+                        <input type="text" id="translate-input-${slideIndex}" class="w-full text-sm p-2 border border-gray-300 rounded-lg" placeholder="Taip perkataan / Type a word...">
+                        <button onclick="handleTranslationRequest(${slideIndex})" class="btn btn-ghost !p-2">Terjemah / Translate</button>
+                      </div>
+                      <div id="translate-output-${slideIndex}" class="text-sm font-bold text-blue-700 min-h-[1.5em] pt-1"></div>
+                  </div>
+
+                </div>
+              </div>
+            </div>`;
+          break;
+          
+        case 'overall_summary':
+          content = `
+            <div class="animate-fade-in">
+              <h2 class="text-3xl font-bold mb-6">${slide.title}<p class="translation">${slide.title_en}</p></h2>
+              <p class="text-lg mb-8 opacity-80">${slide.instruction}<br><span class="translation">${slide.instruction_en}</span></p>
+              <div class="grid md:grid-cols-3 gap-6">
+                ${slide.categories.map(category => `
+                  <div class="card p-6">
+                    <h3 class="font-bold text-lg mb-4">${category.label}</h3>
+                    <textarea id="${category.id}" class="answer" placeholder="Senaraikan perkataan... / List the words..."></textarea>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="text-center mt-8">
+                <button onclick="saveSummary()" class="btn btn-success">Simpan Bank Perkataan / Save Word Bank</button>
+              </div>
+            </div>`;
+          break;
+          
+        case 'structure':
+          content = `
+            <div class="animate-fade-in">
+              <h2 class="text-3xl font-bold mb-8 text-center">${slide.title}<p class="translation">${slide.title_en}</p></h2>
+              <div class="max-w-5xl mx-auto">
+                <table class="structure-table">
+                  <thead><tr><th>Bahagian / Part</th><th>Tujuan / Purpose</th></tr></thead>
+                  <tbody>
+                    ${slide.structure.map(item => `
+                      <tr>
+                        <td class="font-semibold">${item.part}<br><span class="translation">${item.part_en}</span></td>
+                        <td>${item.desc}<br><span class="translation">${item.desc_en}</span></td>
+                      </tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>`;
+          break;
+        
+        case 'guided_writing_workshop':
+          content = getWorkshopHTML();
+          break;
+          
+        case 'final_work_feedback':
+          content = `
+            <div class="animate-fade-in">
+              <h2 class="text-3xl font-bold mb-6">${slide.title}<p class="translation">${slide.title_en}</p></h2>
+              <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-8">
+                  <div>
+                    <h3 class="font-bold text-xl mb-3">Karangan Anda<br><span class="translation">Your Essay</span></h3>
+                    <div class="card p-6 h-full overflow-y-auto" style="max-height: 500px;">
+                      <h4 class="font-bold text-lg mb-4 text-center">${workshopData.title || "(Tiada Tajuk / No Title)"}</h4>
+                      <div class="space-y-4 text-left text-sm whitespace-pre-line">
+                        <p>${workshopData.intro || "<em>(Tiada pengenalan / No introduction)</em>"}</p>
+                        <p>${workshopData.body1 || "<em>(Tiada huraian / No elaboration)</em>"}</p>
+                        <p>${workshopData.conclusion || "<em>(Tiada penutup / No conclusion)</em>"}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-xl mb-3">Maklum Balas Guru AI ✨<br><span class="translation">AI Teacher Feedback ✨</span></h3>
+                    <div id="ai-feedback-container" class="feedback-box h-full overflow-y-auto" style="max-height: 500px;">
+                      <div class="flex flex-col items-center justify-center h-full">
+                        <div class="loader"></div>
+                        <p class="text-gray-600 mt-2">AI sedang membaca tulisan anda...<br><span class="translation">AI is reading your writing...</span></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+          break;
+          
+        case 'final_summary':
+          content = `
+            <div class="animate-fade-in text-center flex flex-col items-center justify-center h-full">
+              <div id="gif-${slideIndex}" class="gif-container mb-6 !h-48"></div>
+              <h2 class="text-4xl font-bold mb-4">${slide.title}<p class="translation">${slide.title_en}</p></h2>
+              <p class="text-xl max-w-2xl">${slide.end_message}<br><span class="translation">${slide.end_message_en}</span></p>
+            </div>`;
+          break;
+      }
+      
+      stage.innerHTML = content;
+      
+      // Post-render actions
+      if (slide.layout === 'title' && !studentName) {
+        setupNameEntry();
+      }
+      if (['paragraph_analysis', 'final_summary', 'guided_writing_workshop'].includes(slide.layout)) {
+        fetchGiphy(slide.gif, `gif-${slideIndex}`);
+      }
+      if (slide.layout === 'guided_writing_workshop') {
+        initializeWorkshop();
+        loadUserAnalysis();
+      }
+      if (slide.layout === 'final_work_feedback') {
+        const fullArticleText = [workshopData.title, workshopData.intro, workshopData.body1, workshopData.conclusion]
+            .filter(v => typeof v === 'string' && v.trim()).join('\n\n');
+        getAIFeedbackFromAPI(fullArticleText || "Tiada teks untuk dianalisis.");
+      }
+      
+      el('slide-counter').textContent = `Slide ${slideIndex + 1} / ${slides.length}`;
+      el('slideTime').textContent = `${slide.timing} minit`;
+      
+      updateNav();
+      loadAnswers(slideIndex);
+    }
+    
+    function getWorkshopHTML() {
+        return `
+        <div class="animate-fade-in">
+          <h2 class="text-3xl font-bold mb-6">${slides[currentSlide].title}<p class="translation">${slides[currentSlide].title_en}</p></h2>
+          <div id="gif-${currentSlide}" class="gif-container mb-4"></div>
+          <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-3 gap-6">
+              <!-- Left Panel: Your Vocab -->
+              <div class="card p-6 bg-gradient-to-br from-blue-50 to-indigo-100">
+                <h3 class="font-bold text-lg mb-4 text-blue-800">📋 Bank Perkataan Anda<br><span class="translation">Your Word Bank</span></h3>
+                <div class="space-y-4 text-sm">
+                  <div>
+                    <div class="font-semibold text-blue-700">Aktiviti / Activities:</div>
+                    <div id="user-activities" class="bg-white p-2 rounded text-xs opacity-75">Belum diisi...</div>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-green-700">Perasaan / Feelings:</div>
+                    <div id="user-feelings" class="bg-white p-2 rounded text-xs opacity-75">Belum diisi...</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Center Panel: Writing Workshop -->
+              <div class="lg:col-span-2">
+                <div class="mb-4 flex items-center justify-between">
+                  <div class="flex items-center gap-3"><span class="font-bold">Progres / Progress:</span>
+                    <div class="flex gap-1">
+                      <div id="step-1" class="w-4 h-4 rounded-full bg-blue-500"></div><div id="step-2" class="w-4 h-4 rounded-full bg-gray-300"></div><div id="step-3" class="w-4 h-4 rounded-full bg-gray-300"></div><div id="step-4" class="w-4 h-4 rounded-full bg-gray-300"></div>
+                    </div>
+                  </div>
+                  <span id="current-step-text" class="text-sm font-semibold text-blue-600">Langkah 1/4 / Step 1/4</span>
+                </div>
+                <!-- Writing Steps Container -->
+                <div id="writing-steps">
+                    <!-- Step 1: Pengenalan -->
+                    <div id="workshop-step-1" class="workshop-step card p-6">
+                        <h3 class="font-bold text-xl mb-3">1️⃣ Pengenalan (Mulakan cerita anda)<br><span class="translation">Introduction (Start your story)</span></h3>
+                        <p class="activity-box mb-4 text-sm">Guna templat ini: <b>Pada setiap hujung minggu, salah satu aktiviti yang saya gemari ialah [aktiviti].</b><br><span class="translation">Use this template: <b>Every weekend, one of my favourite activities is [activity].</b></span></p>
+                        <textarea id="workshop-intro" class="answer" placeholder="Tulis ayat pengenalan anda... / Write your introduction..."></textarea>
+                        <div class="flex justify-between items-start mt-2">
+                            <button onclick="getExpandedSentence('workshop-intro', 'suggestions-intro', 'introduction')" class="btn btn-ghost">✨ Kembangkan Idea / Expand Idea</button>
+                            <button onclick="nextWorkshopStep()" class="btn btn-primary">Seterusnya / Next →</button>
+                        </div>
+                         <div id="suggestions-intro" class="mt-3 text-sm p-3 bg-indigo-50 border border-indigo-200 rounded-lg" style="display: none;"></div>
+                    </div>
+                    <!-- Step 2: Huraian -->
+                    <div id="workshop-step-2" class="workshop-step card p-6" style="display: none;">
+                        <h3 class="font-bold text-xl mb-3">2️⃣ Huraian (Ceritakan lebih lanjut)<br><span class="translation">Elaboration (Tell more details)</span></h3>
+                        <p class="activity-box mb-4 text-sm">Guna templat ini: <b>Biasanya, saya akan melakukan aktiviti ini di [tempat] bersama [rakan-rakan/keluarga].</b><br><span class="translation">Use this template: <b>Usually, I will do this activity at [place] with [friends/family].</b></span></p>
+                        <textarea id="workshop-body1" class="answer" placeholder="Tulis ayat huraian anda... / Write your elaboration..."></textarea>
+                        <div class="flex justify-between items-start mt-2">
+                            <div>
+                                <button onclick="getExpandedSentence('workshop-body1', 'suggestions-body1', 'elaboration')" class="btn btn-ghost">✨ Kembangkan Idea / Expand Idea</button>
+                                <button onclick="prevWorkshopStep()" class="btn btn-ghost">← Kembali / Back</button>
+                            </div>
+                            <button onclick="nextWorkshopStep()" class="btn btn-primary">Seterusnya / Next →</button>
+                        </div>
+                        <div id="suggestions-body1" class="mt-3 text-sm p-3 bg-indigo-50 border border-indigo-200 rounded-lg" style="display: none;"></div>
+                    </div>
+                    <!-- Step 3: Penutup -->
+                    <div id="workshop-step-3" class="workshop-step card p-6" style="display: none;">
+                        <h3 class="font-bold text-xl mb-3">3️⃣ Penutup (Beritahu perasaan anda)<br><span class="translation">Conclusion (Tell your feelings)</span></h3>
+                        <p class="activity-box mb-4 text-sm">Guna templat ini: <b>Pengalaman ini membuatkan saya berasa [perasaan] kerana ia memberi peluang untuk [berehat/berseronok].</b><br><span class="translation">Use this template: <b>This experience makes me feel [feeling] because it gives me a chance to [rest/have fun].</b></span></p>
+                        <textarea id="workshop-conclusion" class="answer" placeholder="Tulis ayat penutup anda... / Write your conclusion..."></textarea>
+                        <div class="flex justify-between items-start mt-2">
+                            <div>
+                               <button onclick="getExpandedSentence('workshop-conclusion', 'suggestions-conclusion', 'conclusion')" class="btn btn-ghost">✨ Kembangkan Idea / Expand Idea</button>
+                               <button onclick="prevWorkshopStep()" class="btn btn-ghost">← Kembali / Back</button>
+                            </div>
+                            <button onclick="combineArticle()" class="btn btn-success">✅ Gabungkan Teks / Combine Text</button>
+                        </div>
+                        <div id="suggestions-conclusion" class="mt-3 text-sm p-3 bg-indigo-50 border border-indigo-200 rounded-lg" style="display: none;"></div>
+                    </div>
+                    <!-- Final Combined Article -->
+                    <div id="workshop-step-4" class="workshop-step card p-6" style="display: none;"><h3 class="font-bold text-xl mb-3">🎉 Karangan Lengkap Anda<br><span class="translation">Your Complete Essay</span></h3><p class="stimulus-box mb-4 text-sm">Semak dan edit jika perlu.<br><span class="translation">Check and edit if needed.</span></p><textarea id="finalArticle" class="answer mb-4" style="min-height: 250px;"></textarea><div class="flex justify-between items-center mb-4"><span class="text-sm text-gray-600">Bilangan Perkataan: <span id="workshopWordCount">0</span></span><span class="text-sm text-gray-600">Sasaran: ~80-100 perkataan</span></div><div class="w-full bg-gray-200 rounded-full h-2 mb-4"><div id="workshopProgressBar" class="bg-blue-500 h-2 rounded-full" style="width: 0%"></div></div><div class="flex gap-3"><button onclick="prevWorkshopStep()" class="btn btn-ghost">← Edit</button><button onclick="completeWorkshop()" class="btn btn-success">✅ Selesai / Finish</button></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        `;
+    }
+
+    // --- EVENT HANDLERS & HELPERS ---
+    function handleTranslationRequest(slideIndex) {
+        const inputEl = el(`translate-input-${slideIndex}`);
+        const outputElId = `translate-output-${slideIndex}`;
+        const text = inputEl.value;
+        
+        // Simple language detection: if it contains mostly English chars, translate to Malay. Otherwise, to English.
+        const isEnglish = /^[a-zA-Z\s.,!?']+$/.test(text);
+        const targetLang = isEnglish ? 'ms' : 'en';
+
+        getTranslation(text, targetLang, outputElId);
+    }
+    
+    function setupNameEntry() {
+        const nameInput = el('nameInput');
+        const startBtn = el('startLessonBtn');
+        if (!nameInput || !startBtn) return;
+
+        const handleNameEntry = () => {
+            const name = nameInput.value.trim();
+            if (name) {
+                studentName = name;
+                el('studentNameDisplay').textContent = studentName;
+                localStorage.setItem('mfl_student_name', studentName);
+                renderSlide(currentSlide);
+                updateNav();
+                showToast(`Selamat datang, ${studentName}! / Welcome, ${studentName}!`);
+            } else {
+                showToast('Sila masukkan nama anda terlebih dahulu. / Please enter your name first.');
+            }
+        };
+        startBtn.addEventListener('click', handleNameEntry);
+        nameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleNameEntry(); });
+    }
+
+    function saveAnswer(answerId) {
+      const textarea = el(answerId);
+      if (textarea) {
+        studentAnswers[answerId] = textarea.value;
+        localStorage.setItem('mfl_student_answers', JSON.stringify(studentAnswers));
+        showToast('Jawapan disimpan! / Answer saved!');
+      }
+    }
+
+    function saveSummary() {
+      ['summary_activities', 'summary_places', 'summary_feelings'].forEach(id => {
+        const textarea = el(id);
+        if (textarea) studentAnswers[id] = textarea.value;
+      });
+      localStorage.setItem('mfl_student_answers', JSON.stringify(studentAnswers));
+      showToast('Bank perkataan disimpan! / Word bank saved!');
+    }
+    
+    function loadAnswers(slideIndex) {
+      const slide = slides[slideIndex];
+      const answerIds = {
+          'paragraph_analysis': [slide.answerId],
+          'overall_summary': slide.categories.map(c => c.id)
+      }[slide.layout] || [];
+      
+      answerIds.forEach(id => {
+          const input = el(id);
+          if (input && studentAnswers[id]) input.value = studentAnswers[id];
+      });
+    }
+
+    function loadUserAnalysis() {
+      const data = studentAnswers;
+      const setContent = (id, text) => {
+        const element = el(id);
+        if(element) element.textContent = text || 'Belum diisi... / Not filled...';
+      };
+      setContent('user-activities', data.summary_activities || '');
+      setContent('user-feelings', data.summary_feelings || '');
+    }
+    
+    // --- WORKSHOP LOGIC ---
+    function initializeWorkshop() {
+      workshopData.currentStep = 1;
+      updateWorkshopProgress();
+      
+      const textarea = el('finalArticle');
+      const wordCountEl = el('workshopWordCount');
+      const progressBar = el('workshopProgressBar');
+      if (textarea && wordCountEl && progressBar) {
+        textarea.addEventListener('input', function() {
+          const words = countWords(textarea.value);
+          wordCountEl.textContent = words;
+          const progress = Math.min((words / 100) * 100, 100);
+          progressBar.style.width = progress + '%';
+          progressBar.className = `h-2 rounded-full transition-all duration-300 ${words >= 80 && words <= 100 ? 'bg-green-500' : (words > 100 ? 'bg-red-500' : 'bg-blue-500')}`;
+        });
+      }
+      
+      const saved = localStorage.getItem('mfl_workshop_data');
+      if (saved) {
+        const savedData = JSON.parse(saved);
+        Object.assign(workshopData, savedData);
+        ['intro', 'body1', 'conclusion'].forEach(part => {
+            const elPart = el(`workshop-${part}`);
+            if (elPart) elPart.value = workshopData[part] || '';
+        });
+      }
+    }
+
+    function updateWorkshopProgress() {
+      const totalSteps = 4;
+      for (let i = 1; i <= totalSteps; i++) {
+        const stepEl = el(`step-${i}`);
+        if(stepEl) stepEl.className = `w-4 h-4 rounded-full ${i <= workshopData.currentStep ? 'bg-blue-500' : 'bg-gray-300'}`;
+      }
+      const stepText = el('current-step-text');
+      if (stepText) {
+          if (workshopData.currentStep <= totalSteps -1) {
+              stepText.textContent = `Langkah ${workshopData.currentStep}/${totalSteps-1} / Step ${workshopData.currentStep}/${totalSteps-1}`;
+              stepText.className = 'text-sm font-semibold text-blue-600';
+          } else {
+              stepText.textContent = 'Selesai! / Complete!';
+              stepText.className = 'text-sm font-semibold text-green-600';
+          }
+      }
+    }
+    
+    function saveWorkshopState() {
+        ['intro', 'body1', 'conclusion'].forEach(part => {
+            const elPart = el(`workshop-${part}`);
+            if (elPart) workshopData[part] = elPart.value;
+        });
+        workshopData.title = "Catatan Hujung Minggu Saya";
+        localStorage.setItem('mfl_workshop_data', JSON.stringify(workshopData));
+    }
+
+    function nextWorkshopStep() {
+      saveWorkshopState();
+      const currentInput = el(`workshop-${['intro', 'body1', 'conclusion'][workshopData.currentStep - 1]}`);
+      if (currentInput && !currentInput.value.trim()) {
+        showToast('Sila lengkapkan bahagian ini terlebih dahulu. / Please complete this section first.');
+        return;
+      }
+      
+      if (workshopData.currentStep < 3) {
+        el(`workshop-step-${workshopData.currentStep}`).style.display = 'none';
+        workshopData.currentStep++;
+        el(`workshop-step-${workshopData.currentStep}`).style.display = 'block';
+        updateWorkshopProgress();
+      }
+    }
+
+    function prevWorkshopStep() {
+      saveWorkshopState();
+      if (workshopData.currentStep > 1) {
+        el(`workshop-step-${workshopData.currentStep}`).style.display = 'none';
+        workshopData.currentStep--;
+        el(`workshop-step-${workshopData.currentStep}`).style.display = 'block';
+        updateWorkshopProgress();
+      }
+    }
+    
+    function combineArticle() {
+      saveWorkshopState();
+      const fullArticle = [workshopData.intro, workshopData.body1, workshopData.conclusion]
+          .map(s => s.trim()).filter(Boolean).join('\n\n');
+      
+      const finalTextarea = el('finalArticle');
+      finalTextarea.value = fullArticle;
+      finalTextarea.dispatchEvent(new Event('input'));
+      
+      el(`workshop-step-${workshopData.currentStep}`).style.display = 'none';
+      workshopData.currentStep = 4;
+      el(`workshop-step-${workshopData.currentStep}`).style.display = 'block';
+      updateWorkshopProgress();
+      showToast('Karangan telah digabungkan! / Essay combined!');
+    }
+
+    function completeWorkshop() {
+      workshopData.completed = true;
+      saveWorkshopState();
+      updateNav();
+      showToast('Bengkel selesai! Anda boleh ke slaid seterusnya. / Workshop complete! You can proceed to the next slide.');
+      nextSlide();
+    }
+
+    // --- NAVIGATION ---
+    function nextSlide() { if (currentSlide < slides.length - 1) goToSlide(currentSlide + 1); }
+    function prevSlide() { if (currentSlide > 0) goToSlide(currentSlide - 1); }
+
+    function goToSlide(slideIndex) {
+        if (slideIndex > 0 && !studentName) {
+            showToast("Sila masukkan nama anda untuk memulakan pelajaran. / Please enter your name to begin the lesson.");
+            return;
+        }
+        currentSlide = slideIndex;
+        localStorage.setItem('mfl_current_slide', currentSlide);
+        renderSlide(currentSlide);
+    }
+    
+    function updateNav() {
+        const prevBtn = el('prevBtn');
+        const nextBtn = el('nextBtn');
+        const onWorkshopSlide = slides[currentSlide].layout === 'guided_writing_workshop';
+
+        prevBtn.disabled = currentSlide === 0;
+        
+        nextBtn.disabled = (currentSlide === slides.length - 1) ||
+                           (onWorkshopSlide && !workshopData.completed) ||
+                           (currentSlide === 0 && !studentName);
+
+        nextBtn.textContent = (currentSlide === slides.length - 1) ? 'Tamat / End' : 
+                              (onWorkshopSlide && !workshopData.completed) ? 'Selesaikan Bengkel / Finish Workshop' : 'Seterusnya / Next →';
+    }
+
+    // --- VOCABULARY HELPER ---
+    let vocabPanelOpen = false;
+    let currentVocabTab = 'dictionary';
+    function toggleVocabHelper() {
+        const panel = el('vocabPanel');
+        vocabPanelOpen = !vocabPanelOpen;
+        panel.classList.toggle('show', vocabPanelOpen);
+        if (vocabPanelOpen) renderVocabContent();
+    }
+
+    function switchVocabTab(event, tabName) {
+        currentVocabTab = tabName;
+        document.querySelectorAll('.vocab-tab').forEach(tab => tab.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+        renderVocabContent();
+    }
+
+    function renderVocabContent() {
+        const content = el('vocabContent');
+        let html = '';
+        if (currentVocabTab === 'dictionary') {
+            html = `<h4 class="font-bold mb-3">Kamus Visual / Visual Dictionary</h4> ${vocabularyData.dictionary.map(item => 
+                `<div class="vocab-item" onclick="insertText('${item.bm} ')">
+                    <span class="vocab-icon">${item.icon}</span>
+                    <span class="flex-grow"><b>${item.bm}</b> - ${item.en}</span>
+                    <button class="speak-btn" onclick="speakWord('${item.bm}', event)">🔊</button>
+                </div>`
+            ).join('')}`;
+        } else if (currentVocabTab === 'starters') {
+            html = `<h4 class="font-bold mb-3">🚀 Templat Ayat / Sentence Templates</h4> ${vocabularyData.starters.map(starter => `<div class="vocab-item" onclick="insertText('${starter} ')">${starter}</div>`).join('')}`;
+        }
+        content.innerHTML = html;
+    }
+    
+    function insertText(text) {
+        const activeEl = document.activeElement;
+        if (activeEl && (activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'INPUT')) {
+            const start = activeEl.selectionStart;
+            const end = activeEl.selectionEnd;
+            const textToInsert = text.replace(/\[.*?\]/g, '');
+            activeEl.value = activeEl.value.substring(0, start) + textToInsert + activeEl.value.substring(end);
+            activeEl.setSelectionRange(start + textToInsert.length, start + textToInsert.length);
+            activeEl.dispatchEvent(new Event('input'));
+            activeEl.focus();
+        } else {
+            showToast('Sila klik dalam kotak teks dahulu. / Please click in the text box first.');
+        }
+    }
+
+    // --- GENERAL & INITIALIZATION ---
+    function showToast(message) {
+      const toastContainer = el('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      toastContainer.appendChild(toast);
+      setTimeout(() => toast.classList.add('show'), 10);
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toastContainer.removeChild(toast), 500);
+      }, 3000);
+    }
+
+    function init() {
+        studentName = localStorage.getItem('mfl_student_name') || '';
+        if(studentName) el('studentNameDisplay').textContent = studentName;
+        studentAnswers = JSON.parse(localStorage.getItem('mfl_student_answers') || '{}');
+        const savedSlide = parseInt(localStorage.getItem('mfl_current_slide'), 10);
+        currentSlide = !isNaN(savedSlide) && studentName ? savedSlide : 0;
+
+        el('prevBtn').addEventListener('click', prevSlide);
+        el('nextBtn').addEventListener('click', nextSlide);
+        el('toggleObj').addEventListener('click', (e) => {
+            const list = el('objList');
+            const isHidden = list.style.display === 'none';
+            list.style.display = isHidden ? 'grid' : 'none';
+            e.target.textContent = isHidden ? 'Buka / Show' : 'Sembunyi / Hide';
+        });
+        
+        document.addEventListener('keydown', e => {
+            if (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT') return;
+            if (e.key === 'ArrowRight' && !el('nextBtn').disabled) nextSlide();
+            if (e.key === 'ArrowLeft' && !el('prevBtn').disabled) prevSlide();
+            if (e.key.toLowerCase() === 'f') document.documentElement.requestFullscreen().catch(console.error);
+            if (e.key.toLowerCase() === 'p') window.print();
+            if (e.key === '💡') toggleVocabHelper();
+            if (e.key === '+' || e.key === '=') zoomIn();
+            if (e.key === '-') zoomOut();
+        });
+
+        document.addEventListener('click', function(e) {
+            const helper = document.querySelector('.vocab-helper');
+            if (helper && !helper.contains(e.target) && vocabPanelOpen) {
+                toggleVocabHelper();
+            }
+        });
+        renderSlide(currentSlide);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
+
+
